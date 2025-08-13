@@ -361,7 +361,7 @@ public partial class DebugDraw : Node
 		Color? color = null, float duration = 0.0f, bool drawSolid = false, uint layers = 1 << 1)
 	{
 		#if TOOLS
-		_meshDrawer.DrawCapsule(xform, radius, height, duration, color, drawSolid, layers);
+		_meshDrawer?.DrawCapsule(xform, radius, height, duration, color, drawSolid, layers);
 		#endif //TOOLS
 	}
 
@@ -374,7 +374,7 @@ public partial class DebugDraw : Node
 		#if TOOLS
 		Transform3D xform = new(new Basis(rotation), position);
 
-		_meshDrawer.DrawCapsule(xform, radius, height, duration, color, drawSolid, layers);
+		_meshDrawer?.DrawCapsule(xform, radius, height, duration, color, drawSolid, layers);
 		#endif //TOOLS
 	}
 
@@ -386,7 +386,7 @@ public partial class DebugDraw : Node
 		#if TOOLS
 		Transform3D xform = new(Basis.Identity, position);
 
-		_meshDrawer.DrawCapsule(xform, radius, height, duration, color, drawSolid, layers);
+		_meshDrawer?.DrawCapsule(xform, radius, height, duration, color, drawSolid, layers);
 		#endif //TOOLS
 	}
 
@@ -399,7 +399,7 @@ public partial class DebugDraw : Node
 		xform = xform.ScaledLocal(new Vector3(capsuleShape.Radius * 0.5f, capsuleShape.Height,
 			capsuleShape.Radius * 0.5f));
 
-		_meshDrawer.DrawCapsule(xform, capsuleShape.Radius, capsuleShape.Height, duration, color,
+		_meshDrawer?.DrawCapsule(xform, capsuleShape.Radius, capsuleShape.Height, duration, color,
 			drawSolid, layers);
 		#endif //TOOLS
 	}
@@ -412,7 +412,7 @@ public partial class DebugDraw : Node
 		#if TOOLS
 		Transform3D xform = new(new Basis(rotation), position);
 
-		_meshDrawer.DrawCapsule(xform, capsuleShape.Radius, capsuleShape.Height, duration, color,
+		_meshDrawer?.DrawCapsule(xform, capsuleShape.Radius, capsuleShape.Height, duration, color,
 			drawSolid, layers);
 		#endif //TOOLS
 	}
@@ -425,7 +425,7 @@ public partial class DebugDraw : Node
 		#if TOOLS
 		Transform3D xform = new(Basis.Identity, position);
 
-		_meshDrawer.DrawCapsule(xform, capsuleShape.Radius, capsuleShape.Height, duration, color,
+		_meshDrawer?.DrawCapsule(xform, capsuleShape.Radius, capsuleShape.Height, duration, color,
 			drawSolid, layers);
 		#endif //TOOLS
 	}
@@ -762,7 +762,7 @@ public partial class DebugDraw : Node
 		float dot = Mathf.Abs(direction.Dot(Vector3.Up));
 		xform = xform.LookingAt(position + direction, dot > 0.99f ? Vector3.Right : Vector3.Up)
 			.ScaledLocal(Vector3.One * size);
-		_meshDrawer.DrawArrow(xform, duration, color, layers);
+		_meshDrawer?.DrawArrow(xform, duration, color, layers);
 		#endif //TOOLS
 	}
 
